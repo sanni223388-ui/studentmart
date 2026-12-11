@@ -70,6 +70,12 @@ function AdminOnlyRoute({ children }) {
 }
 
 export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem("studentmart_theme") || "dark");
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("studentmart_theme", theme);
+  }, [theme]);
+
   return (
     <AuthProvider>
       <CartProvider>
@@ -107,6 +113,14 @@ export default function App() {
           </Routes>
         </BrowserRouter>
       </CartProvider>
-    </AuthProvider>
+          <button
+        type="button"
+        className="sm-theme-toggle"
+        onClick={() => setTheme((prev) => (prev === "dark" ? "light" : "dark"))}
+        title="Switch Dark / Light Mode"
+      >
+        {theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode"}
+      </button>
+</AuthProvider>
   );
 }

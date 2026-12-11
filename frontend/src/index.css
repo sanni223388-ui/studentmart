@@ -651,112 +651,154 @@ a { color: inherit; text-decoration: none; }
   transform: scale(0.98);
 }
 
-/* =========================================================
-   STUDENTMART HIGH-CONTRAST DARK THEME (#080808 + #d4ff00)
-   ========================================================= */
-:root {
-  --bg-primary: #080808;
-  --bg-surface: #111111;
-  --bg-surface-hover: #181818;
-  --border-subtle: #242424;
-  --text-primary: #f5f5f5;
-  --text-secondary: #a1a1aa;
-  --accent: #d4ff00;
-  --accent-hover: #bfe600;
-  --accent-text: #080808;
-  --danger: #ef4444;
-}
 
-html, body, #root {
-  background-color: var(--bg-primary) !important;
-  color: var(--text-primary) !important;
+/* =========================================================
+   STUDENTMART DUAL THEME SYSTEM (DARK & LIGHT MODE)
+   ========================================================= */
+:root,
+[data-theme="dark"] {
+  --sm-bg: #0b0f19;
+  --sm-surface: #131a29;
+  --sm-surface-2: #1a2336;
+  --sm-border: #263248;
+  --sm-text: #f8fafc;
+  --sm-muted: #94a3b8;
+  --sm-accent: #facc15;
+  --sm-accent-text: #0b0f19;
+  --sm-hero-grad: linear-gradient(135deg, #0b0f19 0%, #111827 55%, #172033 100%);
   color-scheme: dark;
 }
 
-/* Containers, Cards, Modals, Sidebars, Headers */
-header, nav, aside, footer, section, main,
-[class*="card"], [class*="Card"],
-[class*="modal"], [class*="Modal"],
-[class*="sidebar"], [class*="Sidebar"],
-[class*="panel"], [class*="Panel"],
-[class*="box"], [class*="Box"],
-[class*="container"], [class*="wrapper"],
-.bg-white, .bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100, .bg-blue-50 {
-  background-color: var(--bg-surface) !important;
-  color: var(--text-primary) !important;
-  border-color: var(--border-subtle) !important;
+[data-theme="light"] {
+  --sm-bg: #f8fafc;
+  --sm-surface: #ffffff;
+  --sm-surface-2: #f1f5f9;
+  --sm-border: #e2e8f0;
+  --sm-text: #0f172a;
+  --sm-muted: #475569;
+  --sm-accent: #2563eb;
+  --sm-accent-text: #ffffff;
+  --sm-hero-grad: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #2563eb 100%);
+  color-scheme: light;
 }
 
-/* Top Navbar & Hero Contrast */
-header, nav {
-  background-color: rgba(8, 8, 8, 0.92) !important;
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border-subtle) !important;
+/* Apply Dark Mode Overrides */
+[data-theme="dark"] body,
+[data-theme="dark"] #root {
+  background-color: var(--sm-bg) !important;
+  color: var(--sm-text) !important;
 }
 
-/* Typography Overrides */
-h1, h2, h3, h4, h5, h6, strong, b,
-.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, .text-black {
-  color: var(--text-primary) !important;
+[data-theme="dark"] header,
+[data-theme="dark"] nav {
+  background-color: rgba(11, 15, 25, 0.94) !important;
+  border-bottom: 1px solid var(--sm-border) !important;
 }
 
-p, span, label, small, td, th, li,
-.text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500 {
-  color: var(--text-secondary) !important;
+/* Fix Hero Gradient & White Cards in Dark Mode */
+[data-theme="dark"] section:first-of-type,
+[data-theme="dark"] [class*="hero"],
+[data-theme="dark"] [class*="Hero"],
+[data-theme="dark"] [style*="linear-gradient"] {
+  background: var(--sm-hero-grad) !important;
 }
 
-/* Primary Buttons & Neon Lime Accents */
-button[type="submit"],
-.bg-blue-600, .bg-blue-700, .bg-indigo-600,
-[class*="primary"], [class*="Primary"] {
-  background-color: var(--accent) !important;
-  color: var(--accent-text) !important;
-  border-color: var(--accent) !important;
+[data-theme="dark"] [class*="card"],
+[data-theme="dark"] [class*="Card"],
+[data-theme="dark"] [class*="modal"],
+[data-theme="dark"] [class*="Modal"],
+[data-theme="dark"] [class*="sidebar"],
+[data-theme="dark"] [class*="Sidebar"],
+[data-theme="dark"] [class*="panel"],
+[data-theme="dark"] [class*="Panel"],
+[data-theme="dark"] [class*="vault"],
+[data-theme="dark"] [class*="Vault"],
+[data-theme="dark"] [class*="coupon"],
+[data-theme="dark"] [class*="Coupon"],
+[data-theme="dark"] footer,
+[data-theme="dark"] aside,
+[data-theme="dark"] table,
+[data-theme="dark"] tr {
+  background-color: var(--sm-surface) !important;
+  color: var(--sm-text) !important;
+  border-color: var(--sm-border) !important;
+}
+
+/* Crisp High-Contrast Headings & Muted Text in Dark Mode */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] strong,
+[data-theme="dark"] b {
+  color: var(--sm-text) !important;
+}
+
+[data-theme="dark"] p,
+[data-theme="dark"] small,
+[data-theme="dark"] label,
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+  color: var(--sm-muted) !important;
+}
+
+/* Fix Buttons in Dark Mode (Dark text on Yellow/Light buttons, White text on Dark buttons) */
+[data-theme="dark"] button,
+[data-theme="dark"] a {
+  color: var(--sm-text) !important;
+}
+
+[data-theme="dark"] button[style*="#facc15"],
+[data-theme="dark"] button[style*="rgb(250, 204, 21)"],
+[data-theme="dark"] button[style*="yellow"],
+[data-theme="dark"] button[style*="gold"],
+[data-theme="dark"] [class*="register"],
+[data-theme="dark"] [class*="Register"],
+[data-theme="dark"] [class*="cta"],
+[data-theme="dark"] [class*="CTA"] {
+  background-color: var(--sm-accent) !important;
+  color: #0b0f19 !important;
   font-weight: 700 !important;
 }
 
-button[type="submit"]:hover,
-.bg-blue-600:hover, .bg-blue-700:hover, .bg-indigo-600:hover {
-  background-color: var(--accent-hover) !important;
-  transform: translateY(-1px);
+[data-theme="dark"] [class*="coupon"] a,
+[data-theme="dark"] [class*="coupon"] button,
+[data-theme="dark"] [class*="Coupon"] a,
+[data-theme="dark"] [class*="Coupon"] button {
+  color: #facc15 !important;
+  background-color: transparent !important;
 }
 
-/* Secondary / Outline Buttons */
-button:not([type="submit"]):not(.bg-blue-600):not(.bg-indigo-600) {
-  background-color: var(--bg-surface-hover) !important;
-  color: var(--text-primary) !important;
-  border: 1px solid var(--border-subtle) !important;
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: var(--sm-surface-2) !important;
+  color: var(--sm-text) !important;
+  border: 1px solid var(--sm-border) !important;
 }
 
-button:not([type="submit"]):hover {
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
+/* Floating Theme Switcher Button */
+.sm-theme-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--sm-border);
+  background-color: var(--sm-surface);
+  color: var(--sm-text);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-/* Links & Highlights */
-a, .text-blue-600, .text-indigo-600 {
-  color: var(--accent) !important;
-}
-
-/* Inputs, Selects, Textareas */
-input, select, textarea {
-  background-color: #0d0d0d !important;
-  color: var(--text-primary) !important;
-  border: 1px solid #2e2e2e !important;
-}
-
-input:focus, select:focus, textarea:focus {
-  outline: none !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 2px rgba(212, 255, 0, 0.2) !important;
-}
-
-/* Tables */
-table, thead, tbody, tr {
-  background-color: var(--bg-surface) !important;
-  border-color: var(--border-subtle) !important;
-}
-
-tr:hover {
-  background-color: var(--bg-surface-hover) !important;
+.sm-theme-toggle:hover {
+  transform: translateY(-2px);
+  border-color: var(--sm-accent);
 }
