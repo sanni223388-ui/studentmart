@@ -650,3 +650,113 @@ a { color: inherit; text-decoration: none; }
 .btn:active {
   transform: scale(0.98);
 }
+
+/* =========================================================
+   STUDENTMART HIGH-CONTRAST DARK THEME (#080808 + #d4ff00)
+   ========================================================= */
+:root {
+  --bg-primary: #080808;
+  --bg-surface: #111111;
+  --bg-surface-hover: #181818;
+  --border-subtle: #242424;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a1a1aa;
+  --accent: #d4ff00;
+  --accent-hover: #bfe600;
+  --accent-text: #080808;
+  --danger: #ef4444;
+}
+
+html, body, #root {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+  color-scheme: dark;
+}
+
+/* Containers, Cards, Modals, Sidebars, Headers */
+header, nav, aside, footer, section, main,
+[class*="card"], [class*="Card"],
+[class*="modal"], [class*="Modal"],
+[class*="sidebar"], [class*="Sidebar"],
+[class*="panel"], [class*="Panel"],
+[class*="box"], [class*="Box"],
+[class*="container"], [class*="wrapper"],
+.bg-white, .bg-slate-50, .bg-slate-100, .bg-gray-50, .bg-gray-100, .bg-blue-50 {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+/* Top Navbar & Hero Contrast */
+header, nav {
+  background-color: rgba(8, 8, 8, 0.92) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6, strong, b,
+.text-slate-900, .text-slate-800, .text-gray-900, .text-gray-800, .text-black {
+  color: var(--text-primary) !important;
+}
+
+p, span, label, small, td, th, li,
+.text-slate-600, .text-slate-500, .text-gray-600, .text-gray-500 {
+  color: var(--text-secondary) !important;
+}
+
+/* Primary Buttons & Neon Lime Accents */
+button[type="submit"],
+.bg-blue-600, .bg-blue-700, .bg-indigo-600,
+[class*="primary"], [class*="Primary"] {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  border-color: var(--accent) !important;
+  font-weight: 700 !important;
+}
+
+button[type="submit"]:hover,
+.bg-blue-600:hover, .bg-blue-700:hover, .bg-indigo-600:hover {
+  background-color: var(--accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+/* Secondary / Outline Buttons */
+button:not([type="submit"]):not(.bg-blue-600):not(.bg-indigo-600) {
+  background-color: var(--bg-surface-hover) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-subtle) !important;
+}
+
+button:not([type="submit"]):hover {
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+/* Links & Highlights */
+a, .text-blue-600, .text-indigo-600 {
+  color: var(--accent) !important;
+}
+
+/* Inputs, Selects, Textareas */
+input, select, textarea {
+  background-color: #0d0d0d !important;
+  color: var(--text-primary) !important;
+  border: 1px solid #2e2e2e !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(212, 255, 0, 0.2) !important;
+}
+
+/* Tables */
+table, thead, tbody, tr {
+  background-color: var(--bg-surface) !important;
+  border-color: var(--border-subtle) !important;
+}
+
+tr:hover {
+  background-color: var(--bg-surface-hover) !important;
+}
